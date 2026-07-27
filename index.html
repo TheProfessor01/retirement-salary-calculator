@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Estimate what a future retirement salary would be worth in today's dollars."
+    />
+    <title>Retirement Salary Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Retirement Salary Calculator home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Retirement Salary Calculator</span>
+      </a>
+      <span class="header-note">Plan with perspective</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Inflation-adjusted planning</p>
+        <h1 id="page-title">Put your future salary<br />in today’s terms.</h1>
+        <p class="hero-copy">
+          See what your desired retirement salary would be worth in today’s
+          dollars.
+        </p>
+      </section>
+
+      <section class="calculator-card" aria-label="Retirement salary calculator">
+        <form id="calculator-form" novalidate>
+          <div class="form-heading">
+            <div>
+              <p class="step-label">Your assumptions</p>
+              <h2>Plan your retirement income</h2>
+            </div>
+            <p class="current-year">
+              Today’s year <strong id="current-year"></strong>
+            </p>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="retirement-year">Desired retirement year</label>
+              <input
+                id="retirement-year"
+                name="retirementYear"
+                type="number"
+                inputmode="numeric"
+                step="1"
+                aria-describedby="retirement-year-hint retirement-year-error"
+              />
+              <p class="field-hint" id="retirement-year-hint">
+                Enter a year later than <span class="current-year-text"></span>.
+              </p>
+              <p class="field-error" id="retirement-year-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="future-salary">Desired annual salary</label>
+              <div class="input-affix">
+                <span class="prefix" aria-hidden="true">$</span>
+                <input
+                  id="future-salary"
+                  name="futureSalary"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="1000"
+                  placeholder="100,000"
+                  aria-describedby="future-salary-hint future-salary-error"
+                />
+              </div>
+              <p class="field-hint" id="future-salary-hint">
+                The yearly income you want in retirement.
+              </p>
+              <p class="field-error" id="future-salary-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="inflation-rate">Expected annual inflation</label>
+              <div class="input-affix suffix-affix">
+                <input
+                  id="inflation-rate"
+                  name="inflationRate"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="20"
+                  step="0.1"
+                  value="2.5"
+                  aria-describedby="inflation-rate-hint inflation-rate-error"
+                />
+                <span class="suffix" aria-hidden="true">%</span>
+              </div>
+              <p class="field-hint" id="inflation-rate-hint">
+                Adjust between 0% and 20%.
+              </p>
+              <p class="field-error" id="inflation-rate-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">
+              Calculate today’s value
+              <span aria-hidden="true">→</span>
+            </button>
+            <button class="button button-secondary" id="reset-button" type="reset">
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <section class="results" id="results" aria-labelledby="results-title" hidden>
+          <div class="result-summary">
+            <p class="step-label">Your estimate</p>
+            <h2 id="results-title">Equivalent salary in today’s dollars</h2>
+            <p class="primary-result" id="present-value">$0</p>
+            <p class="result-context" id="result-context"></p>
+          </div>
+
+          <dl class="result-details">
+            <div>
+              <dt>Desired future salary</dt>
+              <dd id="result-future-salary">$0</dd>
+            </div>
+            <div>
+              <dt>Years until retirement</dt>
+              <dd id="result-years">0 years</dd>
+            </div>
+            <div>
+              <dt>Annual inflation rate</dt>
+              <dd id="result-inflation">0%</dd>
+            </div>
+          </dl>
+
+          <div class="reduction-card">
+            <div>
+              <p>Estimated purchasing-power reduction</p>
+              <strong id="reduction-dollars">$0</strong>
+            </div>
+            <span class="reduction-badge" id="reduction-percent">0%</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="explanation" aria-labelledby="why-title">
+        <div>
+          <p class="eyebrow">Why this matters</p>
+          <h2 id="why-title">A dollar tomorrow may buy less than a dollar today.</h2>
+        </div>
+        <div class="explanation-copy">
+          <p>
+            Inflation gradually raises the cost of goods and services, reducing
+            how much the same amount of money can buy. This calculator discounts
+            your future salary by the inflation rate you choose so you can view
+            it in familiar, present-day terms.
+          </p>
+          <p class="disclaimer">
+            This result is an estimate for planning and education. It does not
+            account for taxes, investment returns, or changes in spending, and
+            it is not financial advice.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built for clearer retirement conversations.</p>
+      <p>All calculations stay in your browser.</p>
+    </footer>
+  </body>
+</html>
